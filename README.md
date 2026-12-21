@@ -1,11 +1,13 @@
 # containers
 
-Custom Caddy builds, published to `ghcr.io/<owner>/<name>:latest`.
+Custom image builds, published to `ghcr.io/<owner>/<name>:latest`.
 
 | Image | Plugins |
 | --- | --- |
 | `caddy-umami` | [caddy-umami](https://github.com/jonaharagon/caddy-umami) |
 | `caddy-cloudflare-umami` | [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare), caddy-umami |
+| `jellyfin` | linuxserver/jellyfin nightly, server rebuilt with a fix for [jellyfin#18997](https://github.com/jellyfin/jellyfin/issues/18997) |
 
-Base tags are pinned in each Dockerfile; Dependabot opens PRs to bump them.
+Base tags are pinned in each Dockerfile; Dependabot opens PRs to bump the Caddy ones.
+The jellyfin base is pinned by hand: it must match the server commit built on top of it.
 Plugins build at their latest commit, picked up by the weekly rebuild.
