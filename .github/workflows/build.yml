@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [caddy-umami, caddy-cloudflare-umami, jellyfin]
+        image: [caddy-umami, caddy-cloudflare-umami, jellyfin, reassemble]
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4

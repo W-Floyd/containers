@@ -1,0 +1,23 @@
+# An archive: what is put in ./data/drop on this machine can be browsed at :8081, and
+# administered at :8080. See README.md.
+services:
+  archive:
+    image: ghcr.io/w-floyd/reassemble:latest
+    restart: unless-stopped
+    hostname: ${ARCHIVE_HOST:-archive} # the pages answer to this name, localhost, or an IP address, and no other
+    # command: [--settle, 30s, --pack, 10m]
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: false # Docker would make it root's; its owner is who the archive runs as
+          propagation: rshared # so what is mounted at /data/drop shows on the host
+    ports:
+      - "8080:8080" # admin: no password, so leave it out, or keep the port from the public
+      - "8081:8081" # read-only
+    # What mounting in a container takes.
+    devices: [/dev/fuse]
+    cap_add: [SYS_ADMIN]
+    security_opt: ["apparmor:unconfined"]
+    stop_grace_period: 30s
